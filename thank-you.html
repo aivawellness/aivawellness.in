@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7968618677142645" crossorigin="anonymous"></script>
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="4qeXeRmkptQI+9qEkz9sKg" async></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +9,10 @@
   <meta name="theme-color" content="#1d4ed8">
   <title>Thank You | Aiva Wellness</title>
   <meta name="description" content="Thank you for contacting Aiva Wellness. Our team has received your enquiry and will be in touch soon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <style>
@@ -44,60 +49,194 @@
     a { color: inherit; }
 
     .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1200;
       width: 100%;
       background: rgba(255, 255, 255, .92);
       border-bottom: 1px solid rgba(226, 232, 240, .8);
       backdrop-filter: blur(16px);
     }
 
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, .98);
+      box-shadow: 0 4px 32px rgba(8, 13, 20, .09);
+    }
+
     .header-inner {
-      width: min(100% - 40px, 1120px);
-      min-height: 76px;
+      width: min(100% - 40px, 1320px);
+      min-height: 68px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
       text-decoration: none;
     }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
+    .brand-mark {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(14,91,255,.12);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 14px 44px rgba(14,91,255,.12);
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
       display: block;
       object-fit: contain;
-      border: 1px solid rgba(29, 78, 216, .12);
-      border-radius: 50%;
-      background: var(--white);
-      box-shadow: 0 8px 24px rgba(29, 78, 216, .1);
     }
 
     .brand-name {
       display: block;
+      font-family: "Sora", sans-serif;
       color: var(--ink);
-      font-size: 1.02rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: -.025em;
+      white-space: nowrap;
+      letter-spacing: -.01em;
     }
 
     .brand-name span { color: var(--blue); }
 
-    .brand-tagline {
+    .brand-sub {
       display: block;
-      margin-top: 3px;
+      margin-top: 1px;
       color: var(--muted);
       font-size: .68rem;
       letter-spacing: .025em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 7px 14px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      background: var(--blue-pale);
+      color: var(--blue);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-cta {
+      min-height: 40px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, .3);
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 9px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      z-index: 1100;
+      inset: 68px 0 0;
+      background: rgba(8, 13, 20, .65);
+      backdrop-filter: blur(8px);
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px;
+      border-radius: 0 0 20px 20px;
+      background: #fff;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, .16);
+    }
+
+    .mobile-nav-panel a {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .mobile-nav-panel a:hover { background: #f1f5f9; color: var(--blue); }
+
+    .mobile-nav-panel .m-cta {
+      margin-top: 6px;
+      background: var(--blue);
+      color: #fff;
     }
 
     .header-contact {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 8px;
       color: var(--muted);
@@ -112,7 +251,7 @@
     main {
       width: min(100% - 40px, 720px);
       margin: auto;
-      padding: 64px 0;
+      padding: 132px 0 64px;
     }
 
     .confirmation-card {
@@ -282,11 +421,80 @@
     .support a:hover { text-decoration: underline; }
 
     footer {
-      padding: 0 20px 24px;
+      padding: 60px 20px 28px;
+      background: #080d14;
       color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,.04);
       font-size: .76rem;
-      text-align: center;
     }
+
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand { margin-bottom: 14px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .f-mark {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(14,91,255,.12);
+      border-radius: 50%;
+      background: #fff;
+      overflow: hidden;
+    }
+    .f-mark img { width: 80%; height: 80%; object-fit: contain; }
+    .brand-meta .brand-name { color: #fff; }
+    .brand-meta .brand-name span { color: #60a5fa; }
+    .brand-meta .brand-name { font-family: "Sora", sans-serif; }
+    .brand-meta .brand-sub { color: #64748b; }
+    .footer-social { display: flex; gap: 10px; margin-top: 18px; }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.04);
+      border-radius: 10px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: .8rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .social-btn:hover { background: var(--blue); color: #fff; }
+    .footer-col h6 {
+      margin: 0 0 18px;
+      color: #fff;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .footer-col ul a,
+    .footer-contact-item a { color: #64748b; text-decoration: none; }
+    .footer-col ul a:hover,
+    .footer-contact-item a:hover { color: #fff; }
+    .footer-contact-item { display: flex; gap: 11px; margin-bottom: 12px; }
+    .footer-contact-item i { color: #60a5fa; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 24px;
+      border-top: 1px solid #1e293b;
+    }
+    .footer-bottom-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-bottom-links a { color: #475569; text-decoration: none; }
+    .footer-bottom-links a:hover { color: #fff; }
 
     @media (max-width: 520px) {
       .header-inner {
@@ -294,15 +502,46 @@
         min-height: 68px;
       }
 
-      .brand-logo { width: 42px; height: 42px; }
-      .brand-tagline { font-size: .62rem; }
-      .header-contact { font-size: 0; gap: 0; }
-      .header-contact svg { width: 21px; height: 21px; }
-      main { width: min(100% - 28px, 720px); padding: 36px 0; }
+      .brand-mark { width: 42px; height: 42px; }
+      .brand-sub { font-size: .62rem; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      main { width: min(100% - 28px, 720px); padding: 104px 0 36px; }
       .confirmation-card { border-radius: 20px; }
       .next-step { padding: 16px; }
       .actions { flex-direction: column; }
       .button { width: 100%; }
+    }
+
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+      }
+      .footer-brand,
+      .brand-row,
+      .footer-social,
+      .footer-col ul,
+      .footer-contact-item {
+        justify-content: center;
+        align-items: center;
+      }
+      .footer-col,
+      .footer-brand { display: flex; flex-direction: column; align-items: center; }
+      .footer-bottom,
+      .footer-bottom-links { flex-direction: column; align-items: center; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -314,24 +553,43 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="Aiva Wellness home">
-        <img class="brand-logo" src="assets/logo.png" alt="Aiva Wellness logo" width="48" height="48">
+        <div class="brand-mark">
+          <img src="assets/logo.png" alt="Aiva Wellness logo" width="54" height="54">
+        </div>
         <span>
-          <span class="brand-name">Aiva <span>Wellness</span></span>
-          <span class="brand-tagline">Your wellness, our priority</span>
+          <span class="brand-name">Aiva<span>Wellness</span></span>
+          <small class="brand-sub">Premium Healthcare &amp; Wellness</small>
         </span>
       </a>
-      <a class="header-contact" href="https://wa.me/917807751711" aria-label="Chat with us on WhatsApp">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.7c.2-.2.4-.2.7-.1l1.5.7c.3.1.5.3.5.5 0 .3-.2.8-.5 1.1-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.4-1.8-1-.9-1.8-2.1-2.1-3.2-.2-.9 0-1.7.4-2.2Z" fill="currentColor"/>
-        </svg>
-        Chat with us
-      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/shop">Shop</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/blog">Blogs</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="/enquire" class="nav-cta">Enquire Now</a>
+        <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <div class="mobile-menu" id="mobileMenu" onclick="if(event.target===this) toggleMenu();">
+    <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/blog">Blogs</a>
+      <a href="/enquire" class="m-cta">Enquire Now</a>
+    </nav>
+  </div>
 
   <main>
     <section class="confirmation-card" aria-labelledby="confirmation-title">
@@ -376,6 +634,82 @@
     </section>
   </main>
 
-  <footer>Aiva Wellness · Supporting your journey to better wellbeing <a href="/products/energyimmunity">Energy &amp; Immunity</a> | <a href="/products/hearthealthimmunity">Heart Health &amp; Immunity Booster</a></footer>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <div class="brand-row">
+              <div class="f-mark"><img src="assets/logo.png" alt="Aiva Wellness logo" /></div>
+              <div class="brand-meta">
+                <span class="brand-name">Aiva<span>Wellness</span></span>
+                <small class="brand-sub">Premium Healthcare &amp; Wellness</small>
+              </div>
+            </div>
+          </div>
+          <div class="footer-social">
+            <a class="social-btn" href="https://www.instagram.com/aivawellness.in/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="social-btn" href="https://www.facebook.com/profile.php?id=61591507665329" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a class="social-btn" href="https://x.com/aivawellness" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h6>Quick Links</h6>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/blog">Blogs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>Our Products</h6>
+          <ul>
+            <li><a href="/products/wheyprotein">Whey Protein</a></li>
+            <li><a href="/products/plantprotein">Plant Protein</a></li>
+            <li><a href="/products/yeastprotein">Yeast Protein</a></li>
+            <li><a href="/products/omega3fishoil">Omega-3 Fish Oil</a></li>
+            <li><a href="/products/nattokinase200">Nattokinase Plus 200 mg</a></li>
+            <li><a href="/products/magnesium-complex-5-in-1">Magnesium Complex 5-in-1</a></li>
+            <li><a href="/products/dailyvitals">Daily Vitals for Adults 18+</a></li>
+            <li><a href="/products/nattokinase100">Nattokinase 100 mg</a></li>
+            <li><a href="/products/vitamind3">Vitamin D3</a></li>
+            <li><a href="/products/dailyvitalsmen">Daily Vitals for Men 40+</a></li>
+            <li><a href="/products/dailyvitalswomen">Daily Vitals for Women 40+</a></li>
+            <li><a href="/products/energyimmunity">Energy &amp; Immunity</a></li>
+            <li><a href="/products/hearthealthimmunity">Heart Health &amp; Immunity Booster</a></li>
+            <li><a href="/products/bonehealth">Bone Health</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>Contact Us</h6>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+917807751711">+91 78077 51711</a></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info@aivawellness.in">info@aivawellness.in</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Aiva Wellness. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="/policies/privacy-policy">Privacy Policy</a>
+          <a href="/policies/terms-of-service">Terms of Service</a>
+          <a href="/policies/shipping-policy">Shipping Policy</a>
+          <a href="/policies/return-policy">Return Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("scroll", () => {
+      document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 20);
+    });
+    function toggleMenu() {
+      const menu = document.getElementById("mobileMenu");
+      const hamburger = document.querySelector(".hamburger");
+      menu.classList.toggle("open");
+      hamburger.classList.toggle("active");
+      document.body.style.overflow = menu.classList.contains("open") ? "hidden" : "";
+    }
+  </script>
 </body>
 </html>

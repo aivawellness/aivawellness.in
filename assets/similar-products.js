@@ -149,6 +149,16 @@
       hover: "../products/all images/heart-health-immunity-2.webp.jpg",
       icon: "fa-heart-pulse",
     },
+    {
+      file: "bonehealth",
+      category: "daily",
+      tag: "Bone health support",
+      name: "Bone Health",
+      facts: ["Calcium, magnesium and zinc", "Vitamin D3 and vitamin K2-7", "60 veg capsules"],
+      main: "../products/all images/Bone_Health01.jpg",
+      hover: "../products/all images/Bone_Health02.png",
+      icon: "fa-bone",
+    },
   ];
   const categories = [
     { id: "all", label: "All products" },
