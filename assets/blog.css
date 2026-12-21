@@ -25,7 +25,7 @@
         --border: #e2e8f0;
         --text: #1e293b;
         --text-mid: #64748b;
-        --text-light: #94a3b8;
+        --text-light: #64748b;
         --r: 16px;
         --sh: 0 4px 32px rgba(8, 13, 20, 0.07);
         --sh-lg: 0 20px 60px rgba(8, 13, 20, 0.14);
@@ -1233,7 +1233,7 @@
         flex-wrap: wrap;
       }
       .footer-bottom-links a {
-        color: #475569;
+        color: #94a3b8;
         text-decoration: none;
         transition: color 0.2s;
       }
@@ -1553,7 +1553,8 @@
       }
       .sources-box a {
         color: var(--blue);
-        text-decoration: none;
+        text-decoration: underline;
+        text-underline-offset: 2px;
       }
       .sources-box a:hover {
         text-decoration: underline;
