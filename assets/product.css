@@ -40,13 +40,47 @@
         font-style: normal;
         font-display: swap;
       }
+      /* Metric-matched local fallbacks: text keeps (nearly) the same size
+         before the webfont swaps in, which removes most font-swap CLS. */
+      @font-face {
+        font-family: "Inter Fallback";
+        src: local("Arial"), local("Helvetica Neue");
+        size-adjust: 105.3%;
+        ascent-override: 92%;
+        descent-override: 22.9%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: "Sora Fallback";
+        src: local("Arial"), local("Helvetica Neue");
+        size-adjust: 96.4%;
+        ascent-override: 99.6%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: "Swiss Fallback";
+        src: local("Arial Narrow"), local("Liberation Sans Narrow"), local("Arial");
+        size-adjust: 92%;
+        ascent-override: 95%;
+        descent-override: 24%;
+        line-gap-override: 0%;
+      }
+      /* Reserve icon space before Font Awesome loads (async CSS). */
+      i.fa-solid,
+      i.fa-brands,
+      i.fa-regular {
+        display: inline-block;
+        width: 1.25em;
+        text-align: center;
+      }
       html {
         scroll-behavior: smooth;
         overflow-x: hidden;
         font-size: 16px;
       }
       body {
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Inter Fallback", sans-serif;
         background: var(--bg);
         color: var(--text);
         overflow-x: hidden;
@@ -58,7 +92,7 @@
       h4,
       h5,
       h6 {
-        font-family: "Swiss721BoldCondensedBT", "Cormorant Garamond", serif;
+        font-family: "Swiss721BoldCondensedBT", "Swiss Fallback", "Cormorant Garamond", serif;
         font-weight: 700;
         line-height: 1.15;
       }
@@ -154,7 +188,7 @@
         border-color: rgba(14, 91, 255, 0.12);
       }
       .brand-name {
-        font-family: "Sora", sans-serif;
+        font-family: "Sora", "Sora Fallback", sans-serif;
         font-size: 1.12rem;
         font-weight: 800;
         color: var(--black);
@@ -886,7 +920,7 @@
         width: fit-content;
       }
       .p-title {
-        font-family: "Swiss721BoldCondensedBT", "Cormorant Garamond", serif;
+        font-family: "Swiss721BoldCondensedBT", "Swiss Fallback", "Cormorant Garamond", serif;
         font-size: clamp(22px, 2.6vw, 36px);
         font-weight: 700;
         color: var(--black);
@@ -985,7 +1019,7 @@
         margin-bottom: 6px;
       }
       .price-main-val {
-        font-family: "Sora", sans-serif;
+        font-family: "Sora", "Sora Fallback", sans-serif;
         font-size: 2.4rem;
         font-weight: 800;
         color: var(--black);
@@ -1036,7 +1070,7 @@
         text-transform: uppercase;
         font-weight: 800;
         cursor: pointer;
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Inter Fallback", sans-serif;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1533,7 +1567,7 @@
         word-break: break-word;
       }
       .desc-text h4 {
-        font-family: "Swiss721BoldCondensedBT", "Cormorant Garamond", serif;
+        font-family: "Swiss721BoldCondensedBT", "Swiss Fallback", "Cormorant Garamond", serif;
         font-size: 1.3rem;
         font-weight: 700;
         color: var(--black);
@@ -1726,11 +1760,11 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        font-family: "Sora", sans-serif;
+        font-family: "Sora", "Sora Fallback", sans-serif;
         box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
       }
       .step-text h3 {
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Inter Fallback", sans-serif;
         font-size: 0.9rem;
         font-weight: 700;
         color: var(--black);
@@ -1980,7 +2014,7 @@
         margin-top: auto;
       }
       .card-price {
-        font-family: "Sora", sans-serif;
+        font-family: "Sora", "Sora Fallback", sans-serif;
         font-size: 1rem;
         font-weight: 800;
         color: var(--black);
@@ -2026,7 +2060,7 @@
         gap: 12px;
       }
       .sbb-price {
-        font-family: "Sora", sans-serif;
+        font-family: "Sora", "Sora Fallback", sans-serif;
         font-size: 1.2rem;
         font-weight: 800;
         color: var(--black);
@@ -2072,7 +2106,7 @@
         margin-bottom: 48px;
       }
       .footer-brand {
-        font-family: "Sora", sans-serif;
+        font-family: "Sora", "Sora Fallback", sans-serif;
         font-size: 1.1rem;
         font-weight: 800;
         color: #fff;
