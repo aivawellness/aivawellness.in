@@ -667,7 +667,7 @@ h1,
               <div class="thumbs-row" id="thumbsRow">
                 <img
                   class="thumb-img active"
-                  src="../products/Nattokinase Carton  final 3d.webp"
+                  src="../thumbs/products/Nattokinase Carton  final 3d.webp"
                   data-full-src="../products/Nattokinase Carton  final 3d.webp"
                   alt="Aiva Wellness Nattokinase 100 mg supplement bottle, 2,000 FU, 60 capsules"
                   onerror="this.style.display='none'"
@@ -682,7 +682,7 @@ h1,
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/1.webp"
+                  src="../thumbs/products/all images/1.webp"
                   data-full-src="../products/all images/1.webp"
                   alt="Aiva Wellness Nattokinase product information graphic"
                   onerror="this.style.display='none'"
@@ -692,7 +692,7 @@ h1,
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/2.webp"
+                  src="../thumbs/products/all images/2.webp"
                   data-full-src="../products/all images/2.webp"
                   alt="Aiva Wellness Nattokinase product information graphic"
                   onerror="this.style.display='none'"
@@ -702,7 +702,7 @@ h1,
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/3.webp"
+                  src="../thumbs/products/all images/3.webp"
                   data-full-src="../products/all images/3.webp"
                   alt="Aiva Wellness Nattokinase product use information graphic"
                   onerror="this.style.display='none'"
@@ -712,7 +712,7 @@ h1,
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/4.webp"
+                  src="../thumbs/products/all images/4.webp"
                   data-full-src="../products/all images/4.webp"
                   alt="Aiva Wellness Nattokinase nutrition information graphic"
                   onerror="this.style.display='none'"
@@ -722,7 +722,7 @@ h1,
                 />
                 <div class="video-thumb" onclick="openVideoModal()">
                   <img
-                    src="../videos/natto100thumbnail.webp"
+                    src="../thumbs/videos/natto100thumbnail.webp"
                     alt="Aiva Wellness Nattokinase product video"
                     onerror="this.style.display='none'"
                   />
@@ -1532,7 +1532,7 @@ h1,
       onclick="if (event.target === this) closeVideoModal();"
     >
       <div class="video-modal-inner">
-        <button class="video-modal-close" onclick="closeVideoModal()">
+        <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="video-placeholder">
@@ -1540,7 +1540,8 @@ h1,
             id="productVideo"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            poster="../thumbs/videos/natto100thumbnail.webp"
             style="
               width: 100%;
               height: auto;
@@ -1567,7 +1568,7 @@ h1,
       onclick="if (event.target === this) closeImageModal();"
     >
       <div class="image-modal-inner">
-        <button class="image-modal-close" onclick="closeImageModal()">
+        <button class="image-modal-close" onclick="closeImageModal()" aria-label="Close image viewer">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="image-modal-toolbar">
@@ -1601,7 +1602,7 @@ h1,
         </div>
         <div class="image-modal-content">
           <button
-            class="image-modal-nav image-modal-prev"
+            class="image-modal-nav image-modal-prev" aria-label="Previous image"
             onclick="prevModalItem(event)"
           >
             <i class="fa-solid fa-chevron-left"></i>
@@ -1617,7 +1618,7 @@ h1,
               id="imageModalVideo"
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               style="
                 display: none;
                 width: 100%;
@@ -1637,7 +1638,7 @@ h1,
             >
           </div>
           <button
-            class="image-modal-nav image-modal-next"
+            class="image-modal-nav image-modal-next" aria-label="Next image"
             onclick="nextModalItem(event)"
           >
             <i class="fa-solid fa-chevron-right"></i>
@@ -1951,7 +1952,7 @@ h1,
             const v = document.createElement("div");
             v.className = "strip-video";
             v.innerHTML =
-              '<img src="../videos/natto100thumbnail.webp" alt="Nattokinase 100 mg video thumbnail" /><i class="fa-solid fa-play"></i>';
+              '<img src="../thumbs/videos/natto100thumbnail.webp" alt="Nattokinase 100 mg video thumbnail" /><i class="fa-solid fa-play"></i>';
             v.addEventListener("click", (e) => {
               e.stopPropagation();
               showModalItem(i);
