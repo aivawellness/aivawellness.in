@@ -509,7 +509,7 @@
 
       .footer-brand .brand-sub {
         font-size: 0.76rem;
-        color: #64748b;
+        color: #a8b8cc;
         margin-top: 4px;
         font-weight: 500;
       }
@@ -550,7 +550,7 @@
         border-color: transparent;
       }
 
-      .footer-col h6 {
+      .footer-col h6, .footer-col h2 {
         font-size: 0.72rem;
         font-weight: 700;
         color: #fff;
@@ -567,7 +567,7 @@
       }
 
       .footer-col ul li a {
-        color: #64748b;
+        color: #a8b8cc;
         text-decoration: none;
         font-size: 0.8rem;
         transition:
@@ -596,7 +596,7 @@
       }
 
       .footer-contact-item a {
-        color: #64748b;
+        color: #a8b8cc;
         text-decoration: none;
         transition: color 0.2s;
       }

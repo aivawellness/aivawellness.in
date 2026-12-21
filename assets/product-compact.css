@@ -164,7 +164,7 @@ footer{background:#080d14;color:#94a3b8;padding:60px 20px 28px}
 .social-btn:hover{background:var(--blue);color:#fff}
 .footer-col h2{font-size:.72rem;color:#fff;text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;font-family:"Inter",sans-serif}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.footer-col a{color:#64748b;text-decoration:none;font-size:.8rem}
+.footer-col a{color: #a8b8cc;text-decoration:none;font-size:.8rem}
 .footer-col a:hover{color:#fff}
 .footer-contact-item{display:flex;gap:11px;font-size:.8rem;margin-bottom:12px}
 .footer-contact-item i{color:#60a5fa;margin-top:2px}
