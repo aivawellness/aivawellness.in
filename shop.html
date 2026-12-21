@@ -601,6 +601,7 @@
     </section>
 
     <!-- SHOP WRAP -->
+    <main>
     <div class="shop-wrap">
       <!-- -- SIDEBAR -- -->
       <aside class="sidebar">
@@ -679,7 +680,7 @@
               </div>
               <input
                 type="range"
-                id="priceRange"
+                id="priceRange" aria-label="Maximum price"
                 min="0"
                 max="5500"
                 value="5500"
@@ -707,7 +708,7 @@
           <div class="toolbar-right">
             <select
               class="sort-select"
-              id="sortSelect"
+              id="sortSelect" aria-label="Sort products"
               onchange="filterProducts()"
             >
               <option value="default">Sort: Default</option>
@@ -964,11 +965,11 @@
 
         <!-- Pagination -->
         <div class="pagination-wrap" id="paginationWrap">
-          <button class="pg-btn" id="prevBtn" onclick="changePage(-1)">
+          <button class="pg-btn" id="prevBtn" onclick="changePage(-1)" aria-label="Previous page">
             <i class="fa-solid fa-chevron-left"></i>
           </button>
           <div class="pg-nums" id="pgNums"></div>
-          <button class="pg-btn" id="nextBtn" onclick="changePage(1)">
+          <button class="pg-btn" id="nextBtn" onclick="changePage(1)" aria-label="Next page">
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
@@ -997,6 +998,7 @@
   <p style="margin:0 0 14px;color:#4c6259;line-height:1.6">Check EPA + DHA, not softgel size — start with our omega-3 guide.</p>
   <a href="/omega-3-fish-oil-india" style="display:inline-block;background:#0e7a5f;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px">Read the omega-3 guide</a>
 </section>
+</main>
 <footer>
       <div class="footer-inner">
         <div class="footer-top">
@@ -1044,7 +1046,7 @@
             </div>
           </div>
           <div class="footer-col">
-            <h6>Quick Links</h6>
+            <h2>Quick Links</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/shop">Shop</a></li>
@@ -1054,7 +1056,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h6>Our Products</h6>
+            <h2>Our Products</h2>
             <ul>
               <li><a href="/products/wheyprotein">Whey Protein</a></li><li><a href="/products/plantprotein">Plant Protein</a></li><li><a href="/products/yeastprotein">Yeast Protein</a></li>
               <li><a href="/products/omega3fishoil">Omega-3 Fish Oil</a></li>
@@ -1068,7 +1070,7 @@
             <li><a href="/products/energyimmunity">Energy &amp; Immunity</a></li><li><a href="/products/hearthealthimmunity">Heart Health &amp; Immunity Booster</a></li><li><a href="/products/bonehealth">Bone Health</a></li></ul>
           </div>
           <div class="footer-col">
-            <h6>Contact Us</h6>
+            <h2>Contact Us</h2>
             <div class="footer-contact-item">
               <i class="fa-solid fa-phone"></i
               ><a href="tel:+917807751711">+91 78077 51711</a>
