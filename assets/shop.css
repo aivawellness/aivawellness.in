@@ -1728,7 +1728,7 @@
         box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
         border-color: transparent;
       }
-      .footer-col h6 {
+      .footer-col h6, .footer-col h2 {
         font-size: 0.72rem;
         font-weight: 700;
         color: #fff;
