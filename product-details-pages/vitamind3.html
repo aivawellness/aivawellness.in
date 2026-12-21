@@ -276,12 +276,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+      rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" /></noscript>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
     <link rel="stylesheet" href="/assets/product.css">
 
     <meta
@@ -457,7 +456,7 @@
               <div class="thumbs-row" id="thumbsRow">
                 <img
                   class="thumb-img active"
-                  src="../products/all images/vitamind3-1.webp"
+                  src="../thumbs/products/all images/vitamind3-1.webp"
                   data-full-src="../products/all images/vitamind3-1.webp"
                   alt="Aiva Wellness Vitamin D3 60000 IU bottle - 60 film-coated tablets Cholecalciferol IP for bone strength" title="Aiva Wellness Vitamin D3 60000 IU bottle - 60 film-coated tablets Cholecalciferol IP for bone strength"
                   onerror="this.style.display='none'"
@@ -469,7 +468,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/vitamind3-2.webp"
+                  src="../thumbs/products/all images/vitamind3-2.webp"
                   data-full-src="../products/all images/vitamind3-2.webp"
                   alt="Benefits of Vitamin D3 60000 IU - supports calcium absorption, bone health and immune resilience" title="Benefits of Vitamin D3 60000 IU - supports calcium absorption, bone health and immune resilience"
                   onerror="this.style.display='none'"
@@ -479,7 +478,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/vitamind3-3.webp"
+                  src="../thumbs/products/all images/vitamind3-3.webp"
                   data-full-src="../products/all images/vitamind3-3.webp"
                   alt="Aiva Wellness Vitamin D3 60000 IU premium - Cholecalciferol IP therapeutic tablets for adults" title="Aiva Wellness Vitamin D3 60000 IU premium - Cholecalciferol IP therapeutic tablets for adults"
                   onerror="this.style.display='none'"
@@ -489,7 +488,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/vitamind3-4.webp"
+                  src="../thumbs/products/all images/vitamind3-4.webp"
                   data-full-src="../products/all images/vitamind3-4.webp"
                   alt="How to take Vitamin D3 60000 IU - swallow whole tablet as directed by physician only" title="How to take Vitamin D3 60000 IU - swallow whole tablet as directed by physician only"
                   onerror="this.style.display='none'"
@@ -499,7 +498,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/vitamind3-5.webp"
+                  src="../thumbs/products/all images/vitamind3-5.webp"
                   data-full-src="../products/all images/vitamind3-5.webp"
                   alt="Vitamin D3 60000 IU composition label - each film-coated tablet with 60000 IU Cholecalciferol IP" title="Vitamin D3 60000 IU composition label - each film-coated tablet with 60000 IU Cholecalciferol IP"
                   onerror="
@@ -1116,7 +1115,7 @@
       onclick="if (event.target === this) closeVideoModal();"
     >
       <div class="video-modal-inner">
-        <button class="video-modal-close" onclick="closeVideoModal()">
+        <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="video-placeholder">
@@ -1124,7 +1123,7 @@
             id="productVideo"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
             poster="../products/all images/vitaminde-thumbnail.webp"
             style="
               width: 100%;
@@ -1146,7 +1145,7 @@
       onclick="if (event.target === this) closeImageModal();"
     >
       <div class="image-modal-inner">
-        <button class="image-modal-close" onclick="closeImageModal()">
+        <button class="image-modal-close" onclick="closeImageModal()" aria-label="Close image viewer">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="image-modal-toolbar">
@@ -1180,7 +1179,7 @@
         </div>
         <div class="image-modal-content">
           <button
-            class="image-modal-nav image-modal-prev"
+            class="image-modal-nav image-modal-prev" aria-label="Previous image"
             onclick="prevModalItem(event)"
           >
             <i class="fa-solid fa-chevron-left"></i>
@@ -1196,7 +1195,7 @@
               id="imageModalVideo"
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               style="
                 display: none;
                 width: 100%;
@@ -1212,7 +1211,7 @@
             >
           </div>
           <button
-            class="image-modal-nav image-modal-next"
+            class="image-modal-nav image-modal-next" aria-label="Next image"
             onclick="nextModalItem(event)"
           >
             <i class="fa-solid fa-chevron-right"></i>
