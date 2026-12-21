@@ -288,12 +288,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+      rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" /></noscript>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
     <link rel="stylesheet" href="/assets/product.css">
     <style>
 .brand {
@@ -612,7 +611,7 @@
               <div class="thumbs-row" id="thumbsRow">
                 <img
                   class="thumb-img active"
-                  src="../products/all images/men-1.webp"
+                  src="../thumbs/products/all images/men-1.webp"
                   data-full-src="../products/all images/men-1.webp"
                   alt="Aiva Wellness Daily Vitals for Men 40+ bottle - 60 capsules multivitamin with ginseng and taurine" title="Aiva Wellness Daily Vitals for Men 40+ bottle - 60 capsules multivitamin with ginseng and taurine"
                   onerror="
@@ -629,7 +628,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/men-2.webp"
+                  src="../thumbs/products/all images/men-2.webp"
                   data-full-src="../products/all images/men-2.webp"
                   alt="Benefits of Daily Vitals for Men 40+ - supports energy, immunity and muscle recovery after 40" title="Benefits of Daily Vitals for Men 40+ - supports energy, immunity and muscle recovery after 40"
                   onerror="
@@ -646,7 +645,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/men-3.webp"
+                  src="../thumbs/products/all images/men-3.webp"
                   data-full-src="../products/all images/men-3.webp"
                   alt="Aiva Wellness Men 40+ multivitamin premium formula with amino acids and essential minerals" title="Aiva Wellness Men 40+ multivitamin premium formula with amino acids and essential minerals"
                   onerror="
@@ -663,7 +662,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/men-4.webp"
+                  src="../thumbs/products/all images/men-4.webp"
                   data-full-src="../products/all images/men-4.webp"
                   alt="How to take Daily Vitals for Men 40+ - 1 capsule daily with meal and water for best results" title="How to take Daily Vitals for Men 40+ - 1 capsule daily with meal and water for best results"
                   onerror="
@@ -680,7 +679,7 @@
                 />
                 <img
                   class="thumb-img"
-                  src="../products/all images/men-5.webp"
+                  src="../thumbs/products/all images/men-5.webp"
                   data-full-src="../products/all images/men-5.webp"
                   alt="Daily Vitals Men 40+ composition label - taurine 500mg, ginseng extract, vitamins and amino acids" title="Daily Vitals Men 40+ composition label - taurine 500mg, ginseng extract, vitamins and amino acids"
                   onerror="
@@ -697,7 +696,7 @@
                 />
                 <div class="video-thumb" onclick="openVideoModal()">
                   <img
-                    src="../videos/thumbnail.webp"
+                    src="../thumbs/videos/thumbnail.webp"
                     alt="Daily Vitals for Men 40+ product video - complete multivitamin for men over 40 explained"
                     onerror="
                       this.src = '../videos/thumbnail.webp'
@@ -1299,7 +1298,7 @@
       onclick="if (event.target === this) closeVideoModal();"
     >
       <div class="video-modal-inner">
-        <button class="video-modal-close" onclick="closeVideoModal()">
+        <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="video-placeholder">
@@ -1307,7 +1306,7 @@
             id="productVideo"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
             style="width:100%;height:auto;max-height:calc(100vh - 40px);aspect-ratio:16/9;object-fit:contain;display:block;background:#000;"
           >
             <source src="../videos/daily-vitals-men.mp4" type="video/mp4" />
@@ -1323,7 +1322,7 @@
       onclick="if (event.target === this) closeImageModal();"
     >
       <div class="image-modal-inner">
-        <button class="image-modal-close" onclick="closeImageModal()">
+        <button class="image-modal-close" onclick="closeImageModal()" aria-label="Close image viewer">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="image-modal-toolbar">
@@ -1357,7 +1356,7 @@
         </div>
         <div class="image-modal-content">
           <button
-            class="image-modal-nav image-modal-prev"
+            class="image-modal-nav image-modal-prev" aria-label="Previous image"
             onclick="prevModalItem(event)"
           >
             <i class="fa-solid fa-chevron-left"></i>
@@ -1369,7 +1368,7 @@
               alt="Aiva Wellness Daily Vitals for Men 40+"
               draggable="false"
             />
-            <video id="imageModalVideo" controls playsinline preload="metadata" style="display:none;width:100%;height:auto;max-height:100%;object-fit:contain;background:#000;">
+            <video id="imageModalVideo" controls playsinline preload="none" style="display:none;width:100%;height:auto;max-height:100%;object-fit:contain;background:#000;">
               <source src="../videos/daily-vitals-men.mp4" type="video/mp4" />
             </video>
             <span class="image-modal-video-badge" id="imageModalVideoBadge"
@@ -1377,7 +1376,7 @@
             >
           </div>
           <button
-            class="image-modal-nav image-modal-next"
+            class="image-modal-nav image-modal-next" aria-label="Next image"
             onclick="nextModalItem(event)"
           >
             <i class="fa-solid fa-chevron-right"></i>
