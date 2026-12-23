@@ -184,19 +184,63 @@
     </section>
 
 
-    <!-- Internal links: pillar guides -->
-    <section style="max-width:960px;margin:36px auto;padding:22px;border:1px solid #dce8e1;border-radius:16px;background:#f7faf8;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" aria-label="Supplement guides">
-      <h2 style="margin:0 0 8px;font-size:1.3rem;color:#17352b">Start with our supplement guides</h2>
-      <p style="margin:0 0 14px;color:#4c6259;line-height:1.6">New to a supplement? Read the complete guide first, then use the articles below for the detail. Each guide explains the dose and form on the label, and who should be careful.</p>
-      <ul style="margin:0;padding-left:20px;color:#4c6259;line-height:1.9">
-      <li><a href="/nattokinase-supplement-india" style="color:#0e7a5f;font-weight:700;text-decoration:none">Nattokinase supplement in India</a> &mdash; dose, FU and 100 mg vs 200 mg, explained from the label.</li>
-      <li><a href="/magnesium-supplement-india" style="color:#0e7a5f;font-weight:700;text-decoration:none">Magnesium supplement in India</a> &mdash; magnesium forms and how to read elemental magnesium.</li>
-      <li><a href="/omega-3-fish-oil-india" style="color:#0e7a5f;font-weight:700;text-decoration:none">Omega-3 fish oil in India</a> &mdash; EPA and DHA amounts, and what to check before you buy.</li>
-    </ul>
+    <!-- STARTER GUIDES -->
+    <section class="starter-guides" aria-labelledby="starter-guides-title">
+      <div class="starter-guides-heading">
+        <div>
+          <span class="starter-guides-eyebrow">Begin here</span>
+          <h2 id="starter-guides-title">Start with a complete supplement guide</h2>
+        </div>
+        <p>Understand the label, serving and safety considerations before exploring individual articles.</p>
+      </div>
+      <div class="starter-guide-grid">
+        <a class="starter-guide-card" href="/nattokinase-supplement-india">
+          <span class="starter-guide-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+          <span><strong>Nattokinase</strong><small>Dose, FU &amp; 100 mg vs 200 mg</small></span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a class="starter-guide-card" href="/magnesium-supplement-india">
+          <span class="starter-guide-icon"><i class="fa-solid fa-moon"></i></span>
+          <span><strong>Magnesium</strong><small>Forms &amp; elemental magnesium</small></span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a class="starter-guide-card" href="/omega-3-fish-oil-india">
+          <span class="starter-guide-icon"><i class="fa-solid fa-fish"></i></span>
+          <span><strong>Omega-3</strong><small>EPA, DHA &amp; label checks</small></span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
     </section>
     <!-- BLOGS -->
     <section class="blogs-section blog-page-section">
       <div class="blogs-inner">
+        <div class="blog-discovery" aria-label="Browse and search articles">
+          <div class="blog-discovery-top">
+            <div>
+              <span class="blog-discovery-eyebrow">Explore the journal</span>
+              <h2>Find the right guide</h2>
+            </div>
+            <label class="blog-search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span class="sr-only">Search articles</span>
+              <input id="blogSearch" type="search" placeholder="Search articles" autocomplete="off">
+            </label>
+          </div>
+          <div class="blog-category-filters" role="group" aria-label="Filter articles by category">
+            <button type="button" class="blog-filter active" data-filter="all" aria-pressed="true">All <span>33</span></button>
+            <button type="button" class="blog-filter" data-filter="heart" aria-pressed="false">Heart Health</button>
+            <button type="button" class="blog-filter" data-filter="magnesium" aria-pressed="false">Magnesium</button>
+            <button type="button" class="blog-filter" data-filter="omega" aria-pressed="false">Omega-3</button>
+            <button type="button" class="blog-filter" data-filter="vitamin-bone" aria-pressed="false">Vitamin D &amp; Bone</button>
+            <button type="button" class="blog-filter" data-filter="nutrition" aria-pressed="false">Nutrition</button>
+            <button type="button" class="blog-filter" data-filter="gender" aria-pressed="false">Men &amp; Women</button>
+            <button type="button" class="blog-filter" data-filter="guides" aria-pressed="false">Buying Guides</button>
+          </div>
+          <div class="blog-results-row">
+            <p id="blogResultCount" aria-live="polite">Showing all 33 articles</p>
+            <button type="button" id="clearBlogFilters" class="clear-blog-filters" hidden>Clear filters</button>
+          </div>
+        </div>
         <div class="blogs-grid">
           <div class="blog-card reveal reveal-right">
             <div class="blog-img"><img src="images/hero1.webp" alt="Nattokinase benefits for men and women" loading="lazy" decoding="async" /></div>
@@ -849,6 +893,118 @@
     </footer>
 
     <script>
+      /* --- BLOG DISCOVERY --- */
+      const blogCards = [...document.querySelectorAll(".blog-card")];
+      const blogFilters = [...document.querySelectorAll(".blog-filter")];
+      const blogSearch = document.getElementById("blogSearch");
+      const blogResultCount = document.getElementById("blogResultCount");
+      const clearBlogFilters = document.getElementById("clearBlogFilters");
+      let activeBlogFilter = "all";
+
+      const getBlogGroup = (tag) => {
+        const value = tag.toLowerCase();
+        if (value.includes("heart")) return "heart";
+        if (value.includes("magnesium")) return "magnesium";
+        if (value.includes("omega")) return "omega";
+        if (value.includes("vitamin") || value.includes("bone")) return "vitamin-bone";
+        if (value.includes("men") || value.includes("women")) return "gender";
+        if (value.includes("guidance") || value.includes("supplement")) return "guides";
+        return "nutrition";
+      };
+
+      blogCards.forEach((card) => {
+        const tag = card.querySelector(".blog-tag")?.textContent.trim() || "";
+        card.dataset.group = getBlogGroup(tag);
+      });
+
+      const normalizeSearchText = (value) =>
+        value
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+
+      const searchAliases = {
+        nat: "nattokinase",
+        natt: "nattokinase",
+        natto: "nattokinase",
+        mag: "magnesium",
+        omega: "omega 3 fish oil",
+        fish: "fish oil omega 3",
+        vit: "vitamin d3",
+        d3: "vitamin d3",
+        coq: "coq10 coenzyme q10",
+        multivitamin: "daily vitals multivitamin",
+        men: "mens men's male",
+        women: "womens women's female",
+        bone: "bone health calcium vitamin d3",
+        sleep: "magnesium sleep relaxation"
+      };
+
+      const matchesBlogSearch = (card, query) => {
+        const normalizedQuery = normalizeSearchText(query);
+        if (!normalizedQuery) return true;
+
+        const searchable = normalizeSearchText([
+          card.textContent,
+          card.dataset.group,
+          card.querySelector(".blog-tag")?.textContent || "",
+          card.querySelector("h3")?.textContent || ""
+        ].join(" "));
+        const searchableWords = searchable.split(" ");
+
+        return normalizedQuery.split(" ").every((word) => {
+          const aliasTerms = normalizeSearchText(searchAliases[word] || word).split(" ");
+          return aliasTerms.some((term) =>
+            searchable.includes(term) ||
+            searchableWords.some((searchWord) => searchWord.startsWith(term))
+          );
+        });
+      };
+
+      const filterBlogs = () => {
+        const query = blogSearch.value.trim();
+        let visibleCount = 0;
+
+        blogCards.forEach((card) => {
+          const matchesCategory = activeBlogFilter === "all" || card.dataset.group === activeBlogFilter;
+          const matchesSearch = matchesBlogSearch(card, query);
+          const visible = matchesCategory && matchesSearch;
+          card.hidden = !visible;
+          if (visible) visibleCount++;
+        });
+
+        blogResultCount.textContent = visibleCount === blogCards.length
+          ? `Showing all ${blogCards.length} articles`
+          : `Showing ${visibleCount} of ${blogCards.length} articles`;
+        clearBlogFilters.hidden = activeBlogFilter === "all" && !query;
+      };
+
+      blogFilters.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeBlogFilter = button.dataset.filter;
+          blogFilters.forEach((item) => {
+            const selected = item === button;
+            item.classList.toggle("active", selected);
+            item.setAttribute("aria-pressed", String(selected));
+          });
+          filterBlogs();
+        });
+      });
+
+      blogSearch.addEventListener("input", filterBlogs);
+      clearBlogFilters.addEventListener("click", () => {
+        activeBlogFilter = "all";
+        blogSearch.value = "";
+        blogFilters.forEach((item) => {
+          const selected = item.dataset.filter === "all";
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        filterBlogs();
+      });
+
       /* ═══ HEADER SCROLL ═══ */
       window.addEventListener("scroll", () => {
         document
