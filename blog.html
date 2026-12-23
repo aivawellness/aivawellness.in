@@ -227,7 +227,7 @@
             </label>
           </div>
           <div class="blog-category-filters" role="group" aria-label="Filter articles by category">
-            <button type="button" class="blog-filter active" data-filter="all" aria-pressed="true">All <span>33</span></button>
+            <button type="button" class="blog-filter active" data-filter="all" aria-pressed="true">All <span>34</span></button>
             <button type="button" class="blog-filter" data-filter="heart" aria-pressed="false">Heart Health</button>
             <button type="button" class="blog-filter" data-filter="magnesium" aria-pressed="false">Magnesium</button>
             <button type="button" class="blog-filter" data-filter="omega" aria-pressed="false">Omega-3</button>
@@ -237,11 +237,21 @@
             <button type="button" class="blog-filter" data-filter="guides" aria-pressed="false">Buying Guides</button>
           </div>
           <div class="blog-results-row">
-            <p id="blogResultCount" aria-live="polite">Showing all 33 articles</p>
+            <p id="blogResultCount" aria-live="polite">Showing all 34 articles</p>
+            <p id="blogEmptyState" hidden>No articles match your search. Try "nattokinase", "magnesium" or clear the filters.</p>
             <button type="button" id="clearBlogFilters" class="clear-blog-filters" hidden>Clear filters</button>
           </div>
         </div>
         <div class="blogs-grid">
+          <div class="blog-card reveal reveal-right">
+            <div class="blog-img"><img src="images/hero1.webp" alt="Nattokinase and blood pressure" loading="lazy" decoding="async" /></div>
+            <div class="blog-info">
+              <div class="blog-tag">Heart Health</div>
+              <h3><a href="/blogs/nattokinase-blood-pressure">Nattokinase and Blood Pressure: What Is Known</a></h3>
+              <a href="/blogs/nattokinase-blood-pressure" class="blog-read">Read more: Nattokinase and Blood Pressure <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="/products/nattokinase100" class="blog-read blog-product-link">Explore the formula <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
           <div class="blog-card reveal reveal-right">
             <div class="blog-img"><img src="images/hero1.webp" alt="Nattokinase benefits for men and women" loading="lazy" decoding="async" /></div>
             <div class="blog-info">
@@ -899,6 +909,7 @@
       const blogSearch = document.getElementById("blogSearch");
       const blogResultCount = document.getElementById("blogResultCount");
       const clearBlogFilters = document.getElementById("clearBlogFilters");
+      const blogEmptyState = document.getElementById("blogEmptyState");
       let activeBlogFilter = "all";
 
       const getBlogGroup = (tag) => {
@@ -906,9 +917,9 @@
         if (value.includes("heart")) return "heart";
         if (value.includes("magnesium")) return "magnesium";
         if (value.includes("omega")) return "omega";
-        if (value.includes("vitamin") || value.includes("bone")) return "vitamin-bone";
-        if (value.includes("men") || value.includes("women")) return "gender";
         if (value.includes("guidance") || value.includes("supplement")) return "guides";
+        if (value.includes("vitamin") || value.includes("bone")) return "vitamin-bone";
+        if (value.includes("men's") || value.includes("women's") || value.includes(" men") || value.includes(" women")) return "gender";
         return "nutrition";
       };
 
@@ -979,6 +990,7 @@
           ? `Showing all ${blogCards.length} articles`
           : `Showing ${visibleCount} of ${blogCards.length} articles`;
         clearBlogFilters.hidden = activeBlogFilter === "all" && !query;
+        if (blogEmptyState) blogEmptyState.hidden = visibleCount !== 0;
       };
 
       blogFilters.forEach((button) => {
