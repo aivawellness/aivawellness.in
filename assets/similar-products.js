@@ -173,9 +173,14 @@
   const sectionToReplace = currentSection || existingRail?.closest("#more");
   if (!sectionToReplace) return;
 
+  // Card images display at ~269px; use the pre-generated /thumbs/ versions
+  // (same path, .webp) instead of the full-size originals.
+  const thumbSrc = (src) =>
+    src.replace("../", "../thumbs/").replace(/\.(jpe?g|png)$/i, ".webp");
+
   const cardMarkup = (product) => `
         <article class="pcard" data-category="${product.category}">
-          <div class="pcard-media"><img src="${product.main}" alt="Aiva Wellness ${product.name}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-img');this.remove()" /><img class="img-hover" src="${product.hover}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()" /><i class="fa-solid ${product.icon}" aria-hidden="true"></i></div>
+          <div class="pcard-media"><img src="${thumbSrc(product.main)}" alt="Aiva Wellness ${product.name}" width="600" height="600" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-img');this.remove()" /><img class="img-hover" src="${thumbSrc(product.hover)}" alt="" aria-hidden="true" width="600" height="600" loading="lazy" decoding="async" onerror="this.remove()" /><i class="fa-solid ${product.icon}" aria-hidden="true"></i></div>
           <div class="pcard-body"><span class="tag">${product.tag}</span><h3>${product.name}</h3><ul class="pcard-facts">${product.facts.map((fact) => `<li>${fact}</li>`).join("")}</ul><a class="pcard-link" href="/products/${product.file}" aria-label="View ${product.name} product details">View ${product.name} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
         </article>`;
 

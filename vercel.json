@@ -2,23 +2,180 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/product-details-pages/dailyvitals.html", "destination": "/products/dailyvitals", "permanent": true },
-    { "source": "/product-details-pages/:slug", "destination": "/products/:slug", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/shop.html", "destination": "/shop", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aivawellness.in"
+        }
+      ],
+      "destination": "https://aivawellness.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/product-details-pages/product-details-pages/:slug.html",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/product-details-pages/product-details-pages/:slug",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/policies/products/:slug",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/product-details-pages/energy-immunity-support.html",
+      "destination": "/products/energyimmunity",
+      "permanent": true
+    },
+    {
+      "source": "/product-details-pages/energy-immunity-support",
+      "destination": "/products/energyimmunity",
+      "permanent": true
+    },
+    {
+      "source": "/product-details.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product-details",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product-details-pages/:slug.html",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/product-details-pages/:slug",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/:slug.html",
+      "destination": "/blogs/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/policies/:slug.html",
+      "destination": "/policies/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/enquire.html",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you.html",
+      "destination": "/thank-you",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/products/:slug", "destination": "/product-details-pages/:slug" },
-    { "source": "/products/:slug/", "destination": "/product-details-pages/:slug" },
-    { "source": "/shop", "destination": "/shop.html" },
-    { "source": "/", "destination": "/index.html" }
+    {
+      "source": "/products/:slug",
+      "destination": "/product-details-pages/:slug"
+    },
+    {
+      "source": "/products/:slug/",
+      "destination": "/product-details-pages/:slug"
+    },
+    {
+      "source": "/shop",
+      "destination": "/shop.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
-    { "source": "/sitemap.xml", "headers": [{ "key": "Content-Type", "value": "application/xml" }] },
-    { "source": "/robots.txt", "headers": [{ "key": "Content-Type", "value": "text/plain" }] },
-    { "source": "/humans.txt", "headers": [{ "key": "Content-Type", "value": "text/plain" }] },
-    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] },
-    { "source": "/site.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] },
-    { "source": "/(.well-known/security.txt|security.txt)", "headers": [{ "key": "Content-Type", "value": "text/plain" }] }
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        }
+      ]
+    },
+    {
+      "source": "/humans.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/(.well-known/security.txt|security.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        }
+      ]
+    }
   ]
 }
